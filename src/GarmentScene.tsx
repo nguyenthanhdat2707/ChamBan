@@ -7,14 +7,20 @@ export type PinPosition = { x: number; y: number; visible: boolean };
 type Props = {
   onPositions: (positions: PinPosition[]) => void;
   selected: number | null;
+  view: 'front' | 'back';
+  focusVersion: number;
 };
 
-export function GarmentScene({ onPositions, selected }: Props) {
+export function GarmentScene({ onPositions, selected, view, focusVersion }: Props) {
   const mount = useRef<HTMLDivElement>(null);
   const callback = useRef(onPositions);
   const selectedRef = useRef(selected);
+  const viewRef = useRef(view);
+  const focusVersionRef = useRef(focusVersion);
   callback.current = onPositions;
   selectedRef.current = selected;
+  viewRef.current = view;
+  focusVersionRef.current = focusVersion;
 
   useEffect(() => {
     const element = mount.current;
@@ -63,6 +69,10 @@ export function GarmentScene({ onPositions, selected }: Props) {
     let lastY = 0;
     let raf = 0;
     let lastPositionSignature = '';
+    let lastSelected: number | null = null;
+    let lastView: 'front' | 'back' = 'front';
+    let lastFocusVersion = 0;
+    const nearestYaw = (desired: number) => yaw + Math.atan2(Math.sin(desired - yaw), Math.cos(desired - yaw));
     const resize = () => {
       const { width, height } = element.getBoundingClientRect();
       if (!width || !height) return;
@@ -103,22 +113,35 @@ export function GarmentScene({ onPositions, selected }: Props) {
     canvas.addEventListener('pointercancel', pointerUp);
     canvas.addEventListener('keydown', keyDown);
     const animate = () => {
-      yaw += (targetYaw - yaw) * .13;
+      if (selectedRef.current !== lastSelected || focusVersionRef.current !== lastFocusVersion) {
+        lastSelected = selectedRef.current;
+        lastFocusVersion = focusVersionRef.current;
+        if (lastSelected !== null) {
+          const [x, , z] = spots[lastSelected].anchor;
+          targetYaw = nearestYaw(-Math.atan2(x, z));
+        } else targetYaw = nearestYaw(viewRef.current === 'front' ? 0 : Math.PI);
+      }
+      if (viewRef.current !== lastView) {
+        lastView = viewRef.current;
+        if (selectedRef.current === null) targetYaw = nearestYaw(lastView === 'front' ? 0 : Math.PI);
+      }
+      yaw += (targetYaw - yaw) * .085;
       pitch += (targetPitch - pitch) * .13;
       garment.rotation.y = yaw;
       garment.rotation.x = pitch;
-      const focusY = selectedRef.current === null ? 0 : spots[selectedRef.current].anchor[1] * .18;
-      camera.position.z += ((selectedRef.current === null ? 6.8 : 5.95) - camera.position.z) * .08;
+      const focusY = selectedRef.current === null ? 0 : spots[selectedRef.current].anchor[1] * .76;
+      camera.position.z += ((selectedRef.current === null ? 6.8 : 4.5) - camera.position.z) * .065;
       camera.position.y += (focusY - camera.position.y) * .08;
       camera.lookAt(0, camera.position.y, 0);
       renderer.render(scene, camera);
       const width = element.clientWidth;
       const height = element.clientHeight;
-      const positions = spots.map(({ anchor }) => {
+      const positions = spots.map(({ anchor, side }) => {
         const vector = new THREE.Vector3(...anchor).applyEuler(garment.rotation).project(camera);
-        return { x: (vector.x + 1) * width / 2, y: (1 - vector.y) * height / 2, visible: vector.z < 1 };
+        const normal = new THREE.Vector3(0, 0, side === 'front' ? 1 : -1).applyEuler(garment.rotation);
+        return { x: (vector.x + 1) * width / 2, y: (1 - vector.y) * height / 2, visible: vector.z < 1 && normal.z > .12 };
       });
-      const signature = positions.map(({ x, y }) => `${Math.round(x)},${Math.round(y)}`).join('|');
+      const signature = positions.map(({ x, y, visible }) => `${Math.round(x)},${Math.round(y)},${visible}`).join('|');
       if (signature !== lastPositionSignature) {
         lastPositionSignature = signature;
         callback.current(positions);
