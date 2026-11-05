@@ -6,8 +6,8 @@ function lathe(out,rings,n,color){for(let r=0;r<rings.length-1;r++){let [y0,rx0,
 function ellipsoid(out,c,r,col,lat=9,lon=13){for(let i=0;i<lat;i++){let p0=-Math.PI/2+i*Math.PI/lat,p1=-Math.PI/2+(i+1)*Math.PI/lat;for(let j=0;j<lon;j++){let a=j*2*Math.PI/lon,b=(j+1)*2*Math.PI/lon;let pt=(p,t)=>vec(c[0]+r[0]*Math.cos(p)*Math.sin(t),c[1]+r[1]*Math.sin(p),c[2]+r[2]*Math.cos(p)*Math.cos(t));quad(out,pt(p0,a),pt(p0,b),pt(p1,b),pt(p1,a),col)}}}
 function rod(out,a,b,r,col,n=10){let d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],len=Math.hypot(...d);d=d.map(v=>v/len);let cross=Math.abs(d[1])>.9?[1,0,0]:[0,1,0],u=[d[1]*cross[2]-d[2]*cross[1],d[2]*cross[0]-d[0]*cross[2],d[0]*cross[1]-d[1]*cross[0]],ul=Math.hypot(...u);u=u.map(v=>v/ul);let v=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]];for(let i=0;i<n;i++){let t=i*2*Math.PI/n,s=(i+1)*2*Math.PI/n;let p=(o,k)=>vec(o[0]+r*(u[0]*Math.cos(k)+v[0]*Math.sin(k)),o[1]+r*(u[1]*Math.cos(k)+v[1]*Math.sin(k)),o[2]+r*(u[2]*Math.cos(k)+v[2]*Math.sin(k)));quad(out,p(a,t),p(a,s),p(b,s),p(b,t),col)}}
 function taperedBox(out,y0,y1,w0,w1,d0,d1,col){let a=[[-w0/2,y0,d0/2],[w0/2,y0,d0/2],[w0/2,y0,-d0/2],[-w0/2,y0,-d0/2]],b=[[-w1/2,y1,d1/2],[w1/2,y1,d1/2],[w1/2,y1,-d1/2],[-w1/2,y1,-d1/2]];for(let i=0;i<4;i++)quad(out,a[i],a[(i+1)%4],b[(i+1)%4],b[i],col);quad(out,b[0],b[1],b[2],b[3],col)}
-// The costume is an illustrative mesh based on the supplied front and back photos.
- // The reference garment stays visually unchanged; contemporary craft is shown as sourced context.
+// The reference costume is an illustration based on the supplied front photo.
+// The back and contemporary styling are interpretive, not a verified reconstruction.
 function costumeRibbon(out,points,width,base,edge,pattern){
  for(let i=0;i<points.length-1;i++){
   const a=points[i],b=points[i+1],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len;

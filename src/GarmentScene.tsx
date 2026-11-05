@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import * as THREE from 'three';
 import { clothingMesh } from './garment.js';
 import { spots } from './content';
@@ -9,18 +9,36 @@ type Props = {
   selected: number | null;
   view: 'front' | 'back';
   focusVersion: number;
+  eraValue?: number;
+  detail?: boolean;
+  onBackgroundClick?: () => void;
+  onSelectSpot?: (index: number) => void;
 };
 
-export function GarmentScene({ onPositions, selected, view, focusVersion }: Props) {
+const contemporaryPalette: Record<string, string> = {
+  '#62a632': '#b72f39', '#57962f': '#a92330', '#4d852b': '#7f202b',
+  '#c96a23': '#bd6b4b', '#a84b20': '#9d4830', '#db772b': '#d58055',
+  '#923d32': '#8a352e', '#e5b05a': '#e7b85d', '#f3bd65': '#e9c878',
+  '#e5dfcc': '#eee9de',
+};
+
+export function GarmentScene({ onPositions, selected, view, focusVersion, eraValue = 0, detail = false, onBackgroundClick, onSelectSpot }: Props) {
   const mount = useRef<HTMLDivElement>(null);
+  const [webglUnavailable, setWebglUnavailable] = useState(false);
   const callback = useRef(onPositions);
   const selectedRef = useRef(selected);
   const viewRef = useRef(view);
   const focusVersionRef = useRef(focusVersion);
+  const eraValueRef = useRef(eraValue);
+  const detailRef = useRef(detail);
+  const backgroundClickRef = useRef(onBackgroundClick);
   callback.current = onPositions;
   selectedRef.current = selected;
   viewRef.current = view;
   focusVersionRef.current = focusVersion;
+  eraValueRef.current = eraValue;
+  detailRef.current = detail;
+  backgroundClickRef.current = onBackgroundClick;
 
   useEffect(() => {
     const element = mount.current;
@@ -28,7 +46,9 @@ export function GarmentScene({ onPositions, selected, view, focusVersion }: Prop
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, .1, 100);
     camera.position.set(0, .05, 6.8);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+    catch { setWebglUnavailable(true); return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     element.appendChild(renderer.domElement);
@@ -41,6 +61,7 @@ export function GarmentScene({ onPositions, selected, view, focusVersion }: Prop
     rim.position.set(4, 2, -3);
     scene.add(rim);
     const garment = new THREE.Group();
+    const contemporaryGarment = new THREE.Group();
     const byColor = new Map<string, number[]>();
     for (const face of clothingMesh()) {
       const vertices = byColor.get(face.color) ?? [];
@@ -54,11 +75,17 @@ export function GarmentScene({ onPositions, selected, view, focusVersion }: Prop
       geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
       geometry.computeVertexNormals();
       geometries.push(geometry);
+      const contemporaryGeometry = new THREE.BufferGeometry();
+      contemporaryGeometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+      contemporaryGeometry.computeVertexNormals();
+      geometries.push(contemporaryGeometry);
       const material = new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, roughness: .92, flatShading: true });
-      materials.push(material);
+      const contemporaryMaterial = new THREE.MeshStandardMaterial({ color: contemporaryPalette[color] ?? color, side: THREE.DoubleSide, roughness: .92, flatShading: true });
+      materials.push(material, contemporaryMaterial);
       garment.add(new THREE.Mesh(geometry, material));
+      contemporaryGarment.add(new THREE.Mesh(contemporaryGeometry, contemporaryMaterial));
     }
-    scene.add(garment);
+    scene.add(garment, contemporaryGarment);
 
     let yaw = .12;
     let targetYaw = .12;
@@ -67,11 +94,15 @@ export function GarmentScene({ onPositions, selected, view, focusVersion }: Prop
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
+    let startX = 0;
+    let startY = 0;
+    let moved = false;
     let raf = 0;
     let lastPositionSignature = '';
     let lastSelected: number | null = null;
     let lastView: 'front' | 'back' = 'front';
     let lastFocusVersion = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const nearestYaw = (desired: number) => yaw + Math.atan2(Math.sin(desired - yaw), Math.cos(desired - yaw));
     const resize = () => {
       const { width, height } = element.getBoundingClientRect();
@@ -87,16 +118,23 @@ export function GarmentScene({ onPositions, selected, view, focusVersion }: Prop
       dragging = true;
       lastX = event.clientX;
       lastY = event.clientY;
+      startX = event.clientX;
+      startY = event.clientY;
+      moved = false;
       renderer.domElement.setPointerCapture(event.pointerId);
     };
     const pointerMove = (event: PointerEvent) => {
       if (!dragging) return;
+      if (Math.abs(event.clientX - startX) + Math.abs(event.clientY - startY) > 6) moved = true;
       targetYaw += (event.clientX - lastX) * .008;
       targetPitch = THREE.MathUtils.clamp(targetPitch + (event.clientY - lastY) * .004, -.3, .3);
       lastX = event.clientX;
       lastY = event.clientY;
     };
-    const pointerUp = () => { dragging = false; };
+    const pointerUp = () => {
+      if (dragging && !moved) backgroundClickRef.current?.();
+      dragging = false;
+    };
     const canvas = renderer.domElement;
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
@@ -125,17 +163,32 @@ export function GarmentScene({ onPositions, selected, view, focusVersion }: Prop
         lastView = viewRef.current;
         if (selectedRef.current === null) targetYaw = nearestYaw(lastView === 'front' ? 0 : Math.PI);
       }
-      yaw += (targetYaw - yaw) * .085;
-      pitch += (targetPitch - pitch) * .13;
+      yaw += (targetYaw - yaw) * (reducedMotion.matches ? 1 : .105);
+      pitch += (targetPitch - pitch) * (reducedMotion.matches ? 1 : .13);
       garment.rotation.y = yaw;
       garment.rotation.x = pitch;
+      contemporaryGarment.rotation.copy(garment.rotation);
       const focusY = selectedRef.current === null ? 0 : spots[selectedRef.current].anchor[1] * .76;
-      camera.position.z += ((selectedRef.current === null ? 6.8 : 4.5) - camera.position.z) * .065;
-      camera.position.y += (focusY - camera.position.y) * .08;
+      camera.position.z += ((selectedRef.current === null ? 6.8 : detailRef.current ? 2.9 : 3.95) - camera.position.z) * (reducedMotion.matches ? 1 : .105);
+      camera.position.y += (focusY - camera.position.y) * (reducedMotion.matches ? 1 : .11);
       camera.lookAt(0, camera.position.y, 0);
-      renderer.render(scene, camera);
       const width = element.clientWidth;
       const height = element.clientHeight;
+      const split = Math.round(width * (1 - THREE.MathUtils.clamp(eraValueRef.current, 0, 100) / 100));
+      renderer.setScissorTest(true);
+      if (split > 0) {
+        garment.visible = true;
+        contemporaryGarment.visible = false;
+        renderer.setScissor(0, 0, split, height);
+        renderer.render(scene, camera);
+      }
+      if (split < width) {
+        garment.visible = false;
+        contemporaryGarment.visible = true;
+        renderer.setScissor(split, 0, width - split, height);
+        renderer.render(scene, camera);
+      }
+      renderer.setScissorTest(false);
       const positions = spots.map(({ anchor, side }) => {
         const vector = new THREE.Vector3(...anchor).applyEuler(garment.rotation).project(camera);
         const normal = new THREE.Vector3(0, 0, side === 'front' ? 1 : -1).applyEuler(garment.rotation);
@@ -164,5 +217,5 @@ export function GarmentScene({ onPositions, selected, view, focusVersion }: Prop
     };
   }, []);
 
-  return <div class="webgl-mount" ref={mount} aria-label="Mô hình trang phục Chăm dựng thử, kéo để xoay" />;
+  return <div class="webgl-mount" ref={mount} aria-label="Mô hình trang phục Chăm dựng thử, kéo để xoay">{webglUnavailable && <div class="webgl-fallback"><strong>Không mở được mô hình 3D trên trình duyệt này.</strong><p>Bạn vẫn có thể đọc từng câu chuyện và xem ảnh thật.</p>{onSelectSpot && <div>{spots.filter(spot => spot.side === view).map(spot => { const index = spots.indexOf(spot); return <button type="button" onClick={() => onSelectSpot(index)}>{spot.title} ↗</button>; })}</div>}</div>}</div>;
 }
