@@ -99,14 +99,15 @@ Form không bắt người gửi khai mình thuộc dân tộc nào. Cách hỏi
 
 ## 8. Tiêu chí nghiệm thu
 
-1. Tại mỗi điểm được xuất bản trong bản nâng cấp, người xem có thể phát/tạm dừng audio lời dẫn, đọc bản chữ, điều khiển bằng bàn phím; audio không tự phát và dừng khi đổi điểm hoặc đóng màn.
-2. Điểm có media quá trình hiển thị rõ loại media, phạm vi của tư liệu, nguồn và giới hạn; điểm không có media vẫn hoàn chỉnh, không hiện lời hứa về quy trình chưa có căn cứ.
-3. Video có phụ đề hoặc bản chữ; hoạt họa có bản thay thế khi giảm chuyển động. Lỗi tải audio/video không chặn việc đọc, xem nguồn hay chuyển điểm.
-4. Người xem có thể mở form góp chuyện từ một điểm và gửi lời kể có bối cảnh. Khi gửi lỗi hoặc tệp không hợp lệ, form giữ nội dung đã nhập và giải thích cách sửa.
-5. Bài gửi thật đến nơi nhận để duyệt; người gửi thấy xác nhận và trạng thái. Bài chưa duyệt không hiển thị công khai.
-6. Bài đã duyệt được gắn đúng điểm, ghi là ký ức cá nhân, có tên hiển thị và bối cảnh theo sự đồng ý; thông tin liên hệ riêng không lộ.
-7. Có đường cho người gửi yêu cầu sửa/rút và cho người duyệt ẩn bài; yêu cầu rút có hiệu lực đối với nội dung công khai.
-8. Luồng 3D, ảnh/nguồn, thanh đối chiếu, ô suy nghĩ riêng tư, lối đọc khi WebGL lỗi và bố cục laptop vẫn hoạt động.
+1. Lời dẫn mở đầu thử tự phát khi vào hành trình; tại mỗi điểm, audio tự đọc sau thao tác chạm và có bản chữ đầy đủ, nút nghe lại/tắt và điều khiển bàn phím. Nếu trình duyệt chặn âm thanh trước tương tác đầu tiên, giao diện có nút bật rõ ràng. Audio dừng khi đổi điểm hoặc đóng màn.
+2. Chạm lần đầu vẫn mở thông tin về tên gọi, vai trò, ý nghĩa có nguồn và điều chưa biết của chi tiết; câu chuyện và câu hỏi dẫn đường là lớp bao quanh, không thay nội dung thông tin. Chạm lần hai mở phần đọc sâu, ảnh và nguồn. Với dải thắt chéo, phân biệt vai trò được tư liệu mô tả với giả thuyết về lý do ra đời; nếu chưa có nguồn cho nguồn gốc lịch sử thì ghi chưa biết.
+3. Điểm có media quá trình hiển thị rõ loại media, phạm vi của tư liệu, nguồn và giới hạn; điểm không có media vẫn hoàn chỉnh, không hiện lời hứa về quy trình chưa có căn cứ.
+4. Video có phụ đề hoặc bản chữ; hoạt họa có bản thay thế khi giảm chuyển động. Lỗi tải audio/video không chặn việc đọc, xem nguồn hay chuyển điểm.
+5. Người xem có thể mở form góp chuyện từ một điểm và gửi lời kể có bối cảnh. Khi gửi lỗi hoặc tệp không hợp lệ, form giữ nội dung đã nhập và giải thích cách sửa.
+6. Bài gửi thật đến nơi nhận để duyệt; người gửi thấy xác nhận và trạng thái. Bài chưa duyệt không hiển thị công khai.
+7. Bài đã duyệt được gắn đúng điểm, ghi là ký ức cá nhân, có tên hiển thị và bối cảnh theo sự đồng ý; thông tin liên hệ riêng không lộ.
+8. Có đường cho người gửi yêu cầu sửa/rút và cho người duyệt ẩn bài; yêu cầu rút có hiệu lực đối với nội dung công khai.
+9. Luồng 3D, ảnh/nguồn, thanh đối chiếu, ô suy nghĩ riêng tư, lối đọc khi WebGL lỗi và bố cục laptop vẫn hoạt động.
 
 ## 9. Đầu vào cần xác nhận khi triển khai
 
