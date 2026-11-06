@@ -1,3 +1,5 @@
+import type { ProcessFilmData } from './ProcessFilm';
+
 export const museumSource = {
   title: 'Trang phục Chăm, Ninh Thuận · Bảo tàng Phụ nữ Việt Nam',
   detail: 'Ảnh chụp năm 2014. Tên tệp ghi 1994; chưa có hồ sơ hiện vật để xác nhận đó là năm tạo tác.',
@@ -68,6 +70,7 @@ export type Spot = {
   eraNote?: EraNote;
   narration?: { script: string; estimatedSeconds: number; audioUrl?: string };
   processMedia?: ProcessMedia;
+  processFilm?: ProcessFilmData;
   communityStories?: ReadonlyArray<CommunityStory>;
 };
 
@@ -100,24 +103,34 @@ export type CommunityStory = {
 const spotContent: Spot[] = [
   {
     id: 'khan', title: 'Khăn đội đầu', eyebrow: '01 · Mặt trước', side: 'front', anchor: [.05, 1.27, .30], crop: '50% 5%',
-    story: 'Bộ trang phục bắt đầu từ chiếc khăn cam phủ lên đầu ma-nơ-canh. Một chi tiết dễ thấy, nhưng ảnh bảo tàng không kể ai đã quấn khăn hay trong dịp nào.',
+    story: 'Khăn cam phủ đầu ma-nơ-canh trong ảnh bảo tàng. Vị trí của nó nhìn thấy rõ; người từng đội và dịp mặc thì không có trong ảnh.',
     question: 'Chiếc khăn này đã đi cùng ai?',
     discovery: 'Ảnh cho thấy chiếc khăn cam trên ma-nơ-canh. Tư liệu về Katê cho biết khăn vẫn là một phần của cách mặc trong lễ hội; ảnh không cho biết người từng đội chiếc khăn này.',
     bridge: 'Ta thấy một dấu vết của cách mặc, nhưng vẫn chưa gặp người mặc. Đường dải đỏ đưa cuộc tìm kiếm tới bàn tay làm vải.',
     meaning: 'Tư liệu về lễ Katê ghi khăn choàng đầu là một phần làm đẹp của trang phục phụ nữ Chăm. Trong không gian đền tháp của lễ hội, việc che đầu còn liên quan tới cách ăn mặc thể hiện sự tôn kính. Đó là bối cảnh chung, chưa phải lời giải thích riêng cho chiếc khăn cam trong ảnh.',
     whyItLasts: 'Khăn tiếp tục hiện diện cùng áo dài trong lễ Katê; cách dùng cụ thể có thể khác nhau theo người và hoàn cảnh.',
-    boundary: 'Chưa có hồ sơ để xác định tên gọi, cách quấn hay ý nghĩa nghi lễ riêng của chiếc khăn trên hiện vật này.', source: costumeSource,
+    boundary: 'Chưa có hồ sơ để xác định tên gọi, cách quấn hay ý nghĩa nghi lễ riêng của chiếc khăn trên hiện vật này.', source: costumeSource, relatedSources: [kateSource],
     eraNote: { status: 'continuity', before: 'Ảnh hiện vật chụp năm 2014 cho thấy một khăn cam phủ đầu ma-nơ-canh.', now: 'Tư liệu Katê ngày nay vẫn ghi khăn là thành phần trang phục; ảnh lễ hội 2020 cho thấy những cách đội đầu theo vai trò biểu diễn.', takeaway: 'Sự hiện diện tiếp nối; chưa đủ tư liệu để khẳng định kiểu quấn khăn này đã thay đổi.' },
   },
   {
     id: 'day-cheo', title: 'Dải thắt chéo', eyebrow: '02 · Mặt trước', side: 'front', anchor: [.22, .51, .43], crop: '55% 30%',
-    story: 'Dải đỏ đi từ vai qua ngực, kéo mắt người xem theo một đường chéo giữa màu áo xanh. Nó làm bộ trang phục có nhịp và cũng dẫn ta tới công việc của người dệt.',
+    story: 'Dải đỏ nằm tách trên thân áo xanh, đi chéo từ vai qua ngực. Đây là một phần của cách mặc, không phải đường hoa văn in trên áo.',
     question: 'Ai đã làm nên đường vải này?',
     discovery: 'Nguồn gọi dải chéo là talei kabak. Bài viết về Mỹ Nghiệp ghi lời nghệ nhân Thuận Thị Trào và Kiều Thị Mỹ Thuận về việc truyền nghề và kỹ thuật dệt hoa văn. Chưa có chứng cứ họ hay làng dệt đã làm dải vải trong ảnh.',
     bridge: 'Tên người giữ nghề đã xuất hiện trong tư liệu, nhưng tác giả của hiện vật vẫn bỏ ngỏ. Nhìn xuống eo, ta thấy dải chéo không đứng một mình.',
     meaning: 'Tư liệu gọi dải thắt chéo qua ngực là talei kabak. Cùng với dải ngang eo, nó là một thành phần của bộ trang phục phụ nữ Chăm; hoa văn dệt tạo điểm nhấn thẩm mỹ.',
     whyItLasts: 'Dải thắt lưng còn được mặc trong các dịp lễ và cưới. Nghề dệt Mỹ Nghiệp tiếp tục làm vải và phát triển mẫu hoa văn, nhưng chưa có chứng cứ nối trực tiếp làng dệt với chiếc dải này.',
     boundary: 'Không gán một biểu tượng cụ thể cho từng họa tiết của dải trong ảnh khi chưa có người am hiểu xác nhận.', source: costumeSource, relatedSources: [craftSource],
+    processFilm: {
+      title: 'Nhìn người dệt ở Mỹ Nghiệp',
+      embedUrl: 'https://www.youtube-nocookie.com/embed/_spJfWjjlR8?rel=0',
+      watchUrl: 'https://www.youtube.com/watch?v=_spJfWjjlR8',
+      source: { title: 'Việt Nam News · Weaving a culture', url: 'https://vietnamnews.vn/video/1638265/weaving-a-culture.html' },
+      credit: 'Việt Nam News · 2023',
+      context: 'Phóng sự ghi hình nghề dệt ở làng Mỹ Nghiệp. Đây là bối cảnh nghề, không phải quá trình làm dải vải trong ảnh bảo tàng.',
+      watchFor: 'Quan sát khung dệt và cách người thợ làm ra hoa văn trên vải. Sau đó trở lại dải thắt chéo để phân biệt kỹ thuật của nghề với lịch sử của chính hiện vật.',
+      boundary: 'Phim không xác nhận ai đã dệt talei kabak trong ảnh, cũng không giải nghĩa riêng hoa văn trên dải ấy.',
+    },
     comparison: {
       title: 'Hoa văn dệt: tiếp nối và thêm mới',
       visual: 'motifs',
@@ -132,7 +145,7 @@ const spotContent: Spot[] = [
   },
   {
     id: 'day-ngang', title: 'Dải ngang eo', eyebrow: '03 · Mặt trước', side: 'front', anchor: [-.25, -.10, .46], crop: '48% 40%',
-    story: 'Ở eo, một dải hoa văn khác giữ bố cục bộ áo lại. Nhìn gần mới thấy dải chéo và dải ngang là hai thành phần, không phải một họa tiết in lên thân áo.',
+    story: 'Một dải khác nằm ngang ở eo. Nhìn gần mới phân biệt được nó với dải chéo phía trên: hai dải vải, hai vị trí trên cùng bộ đồ.',
     question: 'Đây là hoa văn trên áo hay một dải vải riêng?',
     discovery: 'Ảnh cho thấy một dải vắt ngang eo; nguồn mô tả talei ka-in là dải thắt đi cùng dải chéo. Cách buộc cụ thể trên chiếc áo bảo tàng vẫn cần ảnh và lời người mặc.',
     bridge: 'Từng thành phần có tên và vị trí riêng. Khi ghép chúng lại, câu hỏi tiếp theo là màu áo đã được chọn ra sao qua thời gian.',
@@ -143,11 +156,11 @@ const spotContent: Spot[] = [
   },
   {
     id: 'ao-dai', title: 'Thân áo dài', eyebrow: '04 · Mặt trước', side: 'front', anchor: [.35, -.63, .42], crop: '53% 67%',
-    story: 'Màu xanh trải dài từ vai tới gần mắt cá. Khi đặt bàn tay tưởng tượng lên mặt vải, ta nhận ra ảnh chỉ giữ được màu và dáng, chưa giữ được cảm giác chạm.',
+    story: 'Áo xanh phủ gần hết ma-nơ-canh. Bức ảnh cho thấy màu và dáng nhìn từ trước; đường may, độ dày và cách áo cử động trên người mặc vẫn ở ngoài khung hình.',
     question: 'Nếu màu áo đổi, điều gì còn ở lại?',
     discovery: 'Nguồn về Katê mô tả màu áo phụ nữ Chăm nay đa dạng hơn. Ảnh lễ hội 2020 cho thấy trang phục biểu diễn màu đỏ; chiếc áo xanh bảo tàng là một đối tượng khác, không phải “bản xưa” của ảnh ấy.',
     bridge: 'Màu có thể đa dạng, còn chiếc áo vẫn được mặc cùng những lớp vải khác. Câu chuyện tiếp tục ở gấu áo và váy.',
-    meaning: 'Áo dài Chăm được tư liệu mô tả là may kín, không xẻ tà, mặc cùng váy. Dáng áo vừa che phủ cơ thể vừa tạo sự mềm mại trong chuyển động.',
+    meaning: 'Tư liệu về Katê mô tả áo dài phụ nữ Chăm được may kín, không xẻ tà và mặc cùng váy. Thân áo là phần dễ nhận ra nhất trong ảnh, nhưng chỉ là một thành phần của cả cách phối.',
     whyItLasts: 'Áo dài truyền thống tiếp tục được mặc trong những dịp quan trọng như lễ hội và cưới hỏi; màu sắc, cách phối có thể đổi theo thời gian.',
     boundary: 'Mô hình chỉ gợi dáng. Không thể từ một ảnh mặt trước xác định chính xác đường may hay chất liệu của toàn bộ áo.', source: costumeSource,
     comparison: {
@@ -164,11 +177,11 @@ const spotContent: Spot[] = [
   },
   {
     id: 'gau-vay', title: 'Gấu áo và váy', eyebrow: '05 · Mặt trước', side: 'front', anchor: [-.45, -1.30, .39], crop: '50% 85%',
-    story: 'Ở dưới gấu áo xanh, một lớp vải khác xuất hiện. Điểm này nhắc rằng ta đang nhìn một bộ trang phục gồm nhiều lớp, không chỉ một chiếc áo.',
+    story: 'Dưới gấu áo xanh còn thấy một lớp vải khác. Nếu chỉ gọi đây là “chiếc áo Chăm”, ta đã bỏ sót phần váy trong cách phối trang phục.',
     question: 'Một chiếc áo đã là toàn bộ trang phục chưa?',
     discovery: 'Không. Ảnh cho thấy lớp vải dưới gấu; tư liệu về Katê mô tả váy đi cùng áo dài. Ảnh người biểu diễn năm 2020 cũng cho thấy áo và váy là hai lớp nhìn được.',
     bridge: 'Nhìn từ trước, ta mới hiểu một phần cách phối. Phần phía sau buộc người xem chấp nhận rằng ảnh tư liệu cũng có giới hạn.',
-    meaning: 'Mô tả về trang phục phụ nữ Chăm nêu váy là thành phần đi cùng áo dài. Phần hở dưới đầu gối và độ dài áo liên quan tới cách bước đi, đồng thời tạo dáng cho bộ đồ.',
+    meaning: 'Tư liệu về trang phục phụ nữ Chăm nêu váy là thành phần đi cùng áo dài. Lớp vải hiện dưới gấu khiến người xem nhận ra bộ đồ được phối từ nhiều phần, thay vì xem mọi thứ là một chiếc áo.',
     whyItLasts: 'Việc phối áo với váy vẫn được nhắc trong tư liệu về trang phục truyền thống; cách chọn màu và chất liệu có nhiều biến thể.',
     boundary: 'Ảnh không đủ để nhận diện chính xác lớp vải dưới áo của hiện vật theo tên gọi địa phương.', source: costumeSource,
     eraNote: { status: 'continuity', before: 'Ảnh hiện vật cho thấy một lớp vải lộ ra dưới gấu áo xanh.', now: 'Ảnh Katê 2020 cho thấy váy sáng màu dưới áo của người biểu diễn.', takeaway: 'Hai ảnh cho thấy cách phối nhiều lớp trong hai bối cảnh khác nhau; chưa đủ căn cứ nói gấu áo đã đổi.' },
@@ -179,7 +192,7 @@ const spotContent: Spot[] = [
     question: 'Đường dải đi đâu khi khuất khỏi mắt ta?',
     discovery: 'Mô hình gợi một đường đi xuống lưng, nhưng ảnh hiện vật chỉ có mặt trước. Chưa có tư liệu xác nhận đường đi phía sau của chính dải vải này.',
     bridge: 'Đây là lúc cuộc tìm hiểu dừng trước một khoảng trống thật. Cần ảnh mặt sau hoặc lời người từng làm, từng mặc.',
-    meaning: 'Talei kabak là dải thắt chéo của bộ trang phục. Góc nhìn sau giúp nhận ra đây là một vật thể có chiều dài và cách đặt trên cơ thể, không chỉ là một đường trang trí phẳng ở phía trước.',
+    meaning: 'Talei kabak là loại dải thắt chéo trong mô tả về trang phục phụ nữ Chăm. Điểm ở mặt sau nhắc người xem rằng ảnh chính diện không cho biết dải đi tiếp và được cố định ra sao trên chính bộ đồ này.',
     whyItLasts: 'Dải dệt còn được dùng trong trang phục lễ hội; kỹ thuật dệt hoa văn tiếp tục được nghệ nhân Mỹ Nghiệp thực hành.',
     boundary: 'Đường dải phía sau của mô hình là diễn giải từ ảnh tham khảo, không phải bản sao được kiểm chứng của hiện vật bảo tàng.', source: costumeSource, relatedSources: [craftSource],
     eraNote: { status: 'unknown', before: 'Ảnh bảo tàng chỉ chụp mặt trước; không thấy đường đi của dải ở phía sau.', now: 'Ảnh Katê tìm được cũng không xác nhận mặt sau của chính bộ đồ này.', takeaway: 'Sự khác biệt ở đây là điều ta chưa nhìn được. Cần ảnh mặt sau và lời người mặc hoặc người dệt.' },

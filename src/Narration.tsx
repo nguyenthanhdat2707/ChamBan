@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { Spot } from './content';
+type NarratedItem = { id: string; title: string; narration?: { script: string; estimatedSeconds: number; audioUrl?: string } };
 
 let activeStop: (() => void) | null = null;
 
@@ -8,14 +8,14 @@ export function stopNarration() {
   activeStop = null;
 }
 
-export function Narration({ spot, compact = false }: { spot: Spot; compact?: boolean }) {
+export function Narration({ spot, compact = false, autoPlay = false }: { spot: NarratedItem; compact?: boolean; autoPlay?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
   const [error, setError] = useState('');
   const [transcriptOpen, setTranscriptOpen] = useState(!compact);
   const audio = useRef<HTMLAudioElement>(null);
   const ownsPlayback = useRef(false);
-  const narration = spot.narration;
+  const narration = spot.narration ?? { script: '', estimatedSeconds: 0 };
 
   const stop = () => {
     if (!ownsPlayback.current) return;
@@ -27,8 +27,6 @@ export function Narration({ spot, compact = false }: { spot: Spot; compact?: boo
     if (activeStop === stop) activeStop = null;
   };
 
-  useEffect(() => () => stop(), [spot.id]);
-  if (!narration) return null;
 
   const play = () => {
     if (playing && !paused) {
@@ -65,6 +63,13 @@ export function Narration({ spot, compact = false }: { spot: Spot; compact?: boo
       setError('Trình duyệt này chưa hỗ trợ phát giọng đọc.');
     }
   };
+
+  useEffect(() => {
+    if (autoPlay && spot.narration) play();
+    return () => stop();
+  }, [spot.id]);
+
+  if (!spot.narration) return null;
 
   return <section class={`narration ${compact ? 'narration-compact' : ''}`} aria-label={`Nghe lời dẫn: ${spot.title}`}>
     <div class="narration-heading"><span>NGHE LỜI DẪN · {spot.title}</span><small>Khoảng {narration.estimatedSeconds} giây</small></div>

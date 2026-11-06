@@ -7,6 +7,7 @@ export type PinPosition = { x: number; y: number; visible: boolean };
 type Props = {
   onPositions: (positions: PinPosition[]) => void;
   selected: number | null;
+  storyFocus?: number | null;
   view: 'front' | 'back';
   focusVersion: number;
   eraValue?: number;
@@ -22,11 +23,12 @@ const contemporaryPalette: Record<string, string> = {
   '#e5dfcc': '#eee9de',
 };
 
-export function GarmentScene({ onPositions, selected, view, focusVersion, eraValue = 0, detail = false, onBackgroundClick, onSelectSpot }: Props) {
+export function GarmentScene({ onPositions, selected, storyFocus = null, view, focusVersion, eraValue = 0, detail = false, onBackgroundClick, onSelectSpot }: Props) {
   const mount = useRef<HTMLDivElement>(null);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
   const callback = useRef(onPositions);
   const selectedRef = useRef(selected);
+  const storyFocusRef = useRef(storyFocus);
   const viewRef = useRef(view);
   const focusVersionRef = useRef(focusVersion);
   const eraValueRef = useRef(eraValue);
@@ -34,6 +36,7 @@ export function GarmentScene({ onPositions, selected, view, focusVersion, eraVal
   const backgroundClickRef = useRef(onBackgroundClick);
   callback.current = onPositions;
   selectedRef.current = selected;
+  storyFocusRef.current = storyFocus;
   viewRef.current = view;
   focusVersionRef.current = focusVersion;
   eraValueRef.current = eraValue;
@@ -100,6 +103,7 @@ export function GarmentScene({ onPositions, selected, view, focusVersion, eraVal
     let raf = 0;
     let lastPositionSignature = '';
     let lastSelected: number | null = null;
+    let lastStoryFocus: number | null = null;
     let lastView: 'front' | 'back' = 'front';
     let lastFocusVersion = 0;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -151,25 +155,28 @@ export function GarmentScene({ onPositions, selected, view, focusVersion, eraVal
     canvas.addEventListener('pointercancel', pointerUp);
     canvas.addEventListener('keydown', keyDown);
     const animate = () => {
-      if (selectedRef.current !== lastSelected || focusVersionRef.current !== lastFocusVersion) {
+      if (selectedRef.current !== lastSelected || storyFocusRef.current !== lastStoryFocus || focusVersionRef.current !== lastFocusVersion) {
         lastSelected = selectedRef.current;
+        lastStoryFocus = storyFocusRef.current;
         lastFocusVersion = focusVersionRef.current;
-        if (lastSelected !== null) {
-          const [x, , z] = spots[lastSelected].anchor;
+        const focus = lastSelected ?? lastStoryFocus;
+        if (focus !== null && spots[focus]) {
+          const [x, , z] = spots[focus].anchor;
           targetYaw = nearestYaw(-Math.atan2(x, z));
         } else targetYaw = nearestYaw(viewRef.current === 'front' ? 0 : Math.PI);
       }
       if (viewRef.current !== lastView) {
         lastView = viewRef.current;
-        if (selectedRef.current === null) targetYaw = nearestYaw(lastView === 'front' ? 0 : Math.PI);
+        if (selectedRef.current === null && storyFocusRef.current === null) targetYaw = nearestYaw(lastView === 'front' ? 0 : Math.PI);
       }
       yaw += (targetYaw - yaw) * (reducedMotion.matches ? 1 : .105);
       pitch += (targetPitch - pitch) * (reducedMotion.matches ? 1 : .13);
       garment.rotation.y = yaw;
       garment.rotation.x = pitch;
       contemporaryGarment.rotation.copy(garment.rotation);
-      const focusY = selectedRef.current === null ? 0 : spots[selectedRef.current].anchor[1] * .76;
-      camera.position.z += ((selectedRef.current === null ? 6.8 : detailRef.current ? 2.9 : 3.95) - camera.position.z) * (reducedMotion.matches ? 1 : .105);
+      const cameraFocus = selectedRef.current ?? storyFocusRef.current;
+      const focusY = cameraFocus === null ? 0 : spots[cameraFocus].anchor[1] * (selectedRef.current === null ? .42 : .76);
+      camera.position.z += ((selectedRef.current === null ? storyFocusRef.current === null ? 6.8 : 5.5 : detailRef.current ? 2.9 : 3.95) - camera.position.z) * (reducedMotion.matches ? 1 : .105);
       camera.position.y += (focusY - camera.position.y) * (reducedMotion.matches ? 1 : .11);
       camera.lookAt(0, camera.position.y, 0);
       const width = element.clientWidth;

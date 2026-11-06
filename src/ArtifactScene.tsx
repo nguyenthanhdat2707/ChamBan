@@ -7,20 +7,29 @@ export type ArtifactPin = { x: number; y: number; visible: boolean };
 type Props = {
   journey: StoryJourney;
   selected: number | null;
+  storyFocus?: number | null;
+  guideFocus?: boolean;
+  makingStep?: number | null;
   focusVersion: number;
   onPositions: (positions: ArtifactPin[]) => void;
   onSelectBeat: (index: number) => void;
   onBackgroundClick: () => void;
 };
 
-export function ArtifactScene({ journey, selected, focusVersion, onPositions, onSelectBeat, onBackgroundClick }: Props) {
+export function ArtifactScene({ journey, selected, storyFocus = null, guideFocus = false, makingStep = null, focusVersion, onPositions, onSelectBeat, onBackgroundClick }: Props) {
   const mount = useRef<HTMLDivElement>(null);
   const [unavailable, setUnavailable] = useState(false);
   const selectedRef = useRef(selected);
+  const storyFocusRef = useRef(storyFocus);
+  const guideFocusRef = useRef(guideFocus);
+  const makingStepRef = useRef(makingStep);
   const focusRef = useRef(focusVersion);
   const positionsRef = useRef(onPositions);
   const backgroundRef = useRef(onBackgroundClick);
   selectedRef.current = selected;
+  storyFocusRef.current = storyFocus;
+  guideFocusRef.current = guideFocus;
+  makingStepRef.current = makingStep;
   focusRef.current = focusVersion;
   positionsRef.current = onPositions;
   backgroundRef.current = onBackgroundClick;
@@ -59,10 +68,14 @@ export function ArtifactScene({ journey, selected, focusVersion, onPositions, on
     scene.add(fill);
     const model = createArtifactModel(journey.key);
     scene.add(model);
+    const craftTrace = model.getObjectByName('craft-trace');
+    const rawClay = model.getObjectByName('pottery-raw-clay');
+    const vessel = model.getObjectByName('pottery-vessel') as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> | undefined;
+    const waves = model.children.filter(child => child.name === 'pottery-wave') as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[];
     const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.9, .18, 64), new THREE.MeshStandardMaterial({ color: journey.key === 'apsara' ? '#5e544a' : '#36443a', roughness: .95 }));
     pedestal.position.y = -1.85;
     pedestal.receiveShadow = true;
-    scene.add(pedestal);
+    if (journey.key !== 'myson') scene.add(pedestal);
 
     const resize = () => {
       const bounds = element.getBoundingClientRect();
@@ -80,7 +93,10 @@ export function ArtifactScene({ journey, selected, focusVersion, onPositions, on
     let pitch = 0;
     let targetPitch = 0;
     let lastX = 0, lastY = 0, startX = 0, startY = 0;
-    let dragging = false, moved = false, raf = 0, lastSelected = -2, lastFocus = -1;
+    let dragging = false, moved = false, raf = 0, lastSelected = -2, lastStory = -2, lastFocus = -1;
+    let lastMakingStep: number | null | undefined;
+    let lastMakingVersion = -1;
+    let stageStart = performance.now();
     let signature = '';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const nearestYaw = (desired: number) => yaw + Math.atan2(Math.sin(desired - yaw), Math.cos(desired - yaw));
@@ -120,20 +136,56 @@ export function ArtifactScene({ journey, selected, focusVersion, onPositions, on
     canvas.addEventListener('keydown', keyDown);
 
     const animate = () => {
-      if ((selectedRef.current ?? -1) !== lastSelected || focusRef.current !== lastFocus) {
+      const now = performance.now();
+      if (makingStepRef.current !== lastMakingStep || makingStepRef.current !== null && focusRef.current !== lastMakingVersion) {
+        lastMakingStep = makingStepRef.current;
+        lastMakingVersion = focusRef.current;
+        stageStart = now;
+      }
+      const stageProgress = reducedMotion.matches ? 1 : Math.min(1, (now - stageStart) / 3000);
+      if (journey.key === 'pottery') {
+        const step = makingStepRef.current;
+        if (rawClay) rawClay.visible = step === 0;
+        if (vessel) {
+          vessel.visible = step !== 0;
+          vessel.material.color.set(step === 1 || step === 2 ? '#e8d4bd' : '#ffffff');
+          vessel.scale.y = step === 1 ? .18 + .82 * stageProgress : 1;
+          vessel.position.y = -1.45 * (1 - vessel.scale.y);
+        }
+        waves.forEach(wave => {
+          wave.visible = step === null || step >= 2;
+          const full = wave.geometry.index?.count ?? wave.geometry.getAttribute('position').count;
+          wave.geometry.setDrawRange(0, step === 2 ? Math.max(6, Math.floor(full * stageProgress / 6) * 6) : full);
+        });
+      }
+      if (craftTrace) {
+        const tracing = selectedRef.current === null && (makingStepRef.current === 1 || makingStepRef.current === 2 ? stageProgress < 1 : makingStepRef.current === null && storyFocusRef.current === 1);
+        craftTrace.visible = tracing;
+        if (tracing) {
+          const angle = makingStepRef.current === null ? now * .00042 : stageProgress * Math.PI * 2;
+          const y = makingStepRef.current === 2 ? .23 + .045 * Math.sin(angle * 14) : -1.47;
+          const radius = makingStepRef.current === 2 ? .98 : 1.13;
+          craftTrace.position.set(Math.sin(angle) * radius, y, Math.cos(angle) * radius);
+        }
+      }
+      if ((selectedRef.current ?? -1) !== lastSelected || (storyFocusRef.current ?? -1) !== lastStory || focusRef.current !== lastFocus) {
         lastSelected = selectedRef.current ?? -1;
+        lastStory = storyFocusRef.current ?? -1;
         lastFocus = focusRef.current;
-        const beat = selectedRef.current === null ? null : journey.beats[selectedRef.current];
-        targetYaw = nearestYaw(beat ? -Math.atan2(beat.anchor[0], beat.anchor[2]) : journey.key === 'pottery' ? -.24 : -.12);
+        const focus = selectedRef.current ?? storyFocusRef.current;
+        const beat = focus === null ? null : journey.beats[focus];
+        const focusYaw = beat ? -Math.atan2(beat.anchor[0], beat.anchor[2]) : journey.key === 'pottery' ? -.24 : -.12;
+        targetYaw = nearestYaw(journey.key === 'apsara' && beat ? beat.anchor[2] < 0 ? -Math.PI : -.12 : focusYaw);
       }
       const easing = reducedMotion.matches ? 1 : .09;
       yaw += (targetYaw - yaw) * easing;
       pitch += (targetPitch - pitch) * easing;
       model.rotation.set(pitch, yaw, 0);
       const focused = selectedRef.current === null ? null : journey.beats[selectedRef.current];
+      const storyTarget = storyFocusRef.current === null ? null : journey.beats[storyFocusRef.current];
       const homeZ = journey.key === 'myson' ? 8.4 : journey.key === 'apsara' ? 5.6 : 7.2;
-      camera.position.z += ((focused ? journey.key === 'myson' ? 6.5 : journey.key === 'apsara' ? 4.7 : 5.2 : homeZ) - camera.position.z) * easing;
-      camera.position.y += ((focused ? focused.anchor[1] * .4 : .1) - camera.position.y) * easing;
+      camera.position.z += ((focused ? journey.key === 'myson' ? 6.5 : journey.key === 'apsara' ? 4.7 : 5.2 : storyTarget ? guideFocusRef.current ? 5.65 : homeZ * .9 : homeZ) - camera.position.z) * easing;
+      camera.position.y += ((focused ? focused.anchor[1] * .4 : storyTarget ? storyTarget.anchor[1] * (guideFocusRef.current ? .3 : .22) : .1) - camera.position.y) * easing;
       camera.lookAt(0, camera.position.y, 0);
       renderer.render(scene, camera);
       const width = element.clientWidth, height = element.clientHeight;
