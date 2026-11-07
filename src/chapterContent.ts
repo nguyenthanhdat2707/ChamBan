@@ -44,8 +44,8 @@ export const chamScenes: ChapterScene[] = [
     ],
   },
   {
-    key: 'pottery', label: 'Nghề gốm', title: 'Đường sóng đi qua bàn tay',
-    premise: 'Lần ngược một dải sóng trên lu: đất, bước chân tạo dáng, dụng cụ trang trí và lửa.',
+    key: 'pottery', label: 'Nghề gốm', title: 'Chiếc lu đứng yên — những bàn tay không đứng yên',
+    premise: 'Bắt đầu từ dáng lu hoặc dải sóng để khám phá những thao tác, con người và điều kiện tiếp nối nghề gốm Bàu Trúc.',
     image: '/images/bau-truc.jpg',
     beats: [
       { title: 'Đường sóng trên chiếc lu', focus: null, text: 'Trên vai chiếc lu có một dải sóng chạy vòng. Nó trông như chi tiết cuối cùng được thêm để chiếc lu đẹp hơn. Nhưng nếu lần ngược từ đường ấy, bạn sẽ phải đi qua cả quá trình làm gốm: đất được chuẩn bị, thân lu được dựng lên, bề mặt còn mềm để nhận vết trang trí, rồi mới đến lửa. Mô hình trước mắt là một chiếc lu minh họa, không mang tên người làm. Khi mở điểm chạm về hoa văn, phim tư liệu cho thấy bàn tay người làm thật; lớp đọc sâu giúp phân biệt điều được ghi nhận với điều ta còn phải hỏi.' },

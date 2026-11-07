@@ -349,6 +349,7 @@
 .lab-instruction{background:#fffaf0;border-left:4px solid #b77c50}
 .lab-instruction h2{margin:12px 0 18px;font:33px/1.17 'Playfair Display',Georgia,serif}
 .lab-instruction p{font-size:14px;line-height:1.8;color:#566b59}
+.lab-instruction ol{padding-left:20px;margin:19px 0 0;color:#45604b;font-size:12px;line-height:1.8}
 .lab-pottery-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 44%,#ede2ce,#c9d2bd)}
 .lab-pottery-preview svg{width:100%;max-width:390px;max-height:320px;filter:drop-shadow(12px 14px 13px #5749324d)}
 .lab-pottery-preview span,.lab-strip>span{font-size:10px;font-weight:800;letter-spacing:.1em;color:#805f46}
@@ -365,6 +366,7 @@
 .lab-weft{position:absolute;inset:14px 34px}
 .lab-weft span{position:absolute;left:0;width:100%;height:10px;border-radius:8px;background:#c9c3ad;opacity:.28;transition:background .35s,opacity .35s}
 .lab-weft span.woven{background:repeating-linear-gradient(90deg,#9b4337 0 24px,#dfad73 24px 31px,#9b4337 31px 55px);opacity:1;box-shadow:0 2px 3px #5c302850}
+.lab-diamond-sample{position:absolute;inset:35% 20%;display:grid;place-items:center;color:#f0d7a6;background:#723d35a8;font-size:34px;letter-spacing:.28em;pointer-events:none;text-shadow:0 2px 5px #4f2926}
 .lab-shuttle-track{position:relative;width:min(100%,530px);height:54px;border-bottom:2px dashed #719078;touch-action:none;cursor:grab}
 .lab-shuttle-track:active{cursor:grabbing}
 .lab-shuttle{position:absolute;top:5px;display:grid;place-items:center;width:52px;height:34px;border-radius:50%;background:#7f4d31;color:#f9d49c;box-shadow:0 4px 7px #3c322b40;user-select:none}
@@ -378,8 +380,84 @@
 .laboratory-return>div{display:flex;gap:7px}
 .laboratory-return button{padding:10px 12px;font-size:10px}
 .laboratory button:focus-visible,.journey-home-lab button:focus-visible{outline:3px solid #c58b52;outline-offset:3px}
+.lab-process{padding:25px 28px;background:#f7f2e8;border:1px solid #dbcbb5}
+.lab-process-head span,.lab-comparison span,.lab-evidence-head span{font-size:10px;font-weight:800;letter-spacing:.16em;color:#9b6946}
+.lab-process-head h2,.lab-comparison h2{font:32px/1.2 'Playfair Display',Georgia,serif;margin:8px 0}
+.lab-process-head p{font:15px/1.6 'DM Sans',Arial,sans-serif;color:#536a58;margin:0 0 20px}
+.lab-process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lab-process-steps button{min-height:60px;padding:12px;text-align:left;border:1px solid #b9cdb9;background:#fffdf8;color:#315843;font:700 12px 'DM Sans',Arial,sans-serif;cursor:pointer}
+.lab-process-steps button.active{background:#315d44;color:#fff6e4;border-color:#315d44}
+.lab-process-steps small{display:block;margin-bottom:5px;opacity:.75}
+.lab-step-detail{margin:18px 0 0;font-size:13px;line-height:1.7;color:#385341}
+.lab-film{margin-top:18px;padding:13px 17px;background:#e9efe6;border:1px solid #bacdb7}
+.lab-film summary{cursor:pointer;font-size:13px;font-weight:700;color:#28583c}
+.lab-film .artifact-process-film{margin-bottom:0}
+.lab-evidence{margin-top:18px;padding:24px 28px;background:#fff8eb;border:2px solid #b98350;box-shadow:0 15px 30px #6a493529}
+.lab-evidence-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lab-evidence-head button{border:1px solid #ad855f;background:#fff;color:#714c34;font-size:21px;width:35px;height:35px;cursor:pointer}
+.lab-evidence h3{font:30px 'Playfair Display',Georgia,serif;margin:8px 0 16px}
+.lab-evidence dl{display:grid;grid-template-columns:minmax(125px,170px) 1fr;gap:10px 20px;margin:0;font-size:13px;line-height:1.6}
+.lab-evidence dt{font-weight:800;color:#875b3b}.lab-evidence dd{margin:0;color:#3d5744}
+.lab-evidence-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:19px}
+.lab-evidence-links a,.lab-comparison a{color:#246348;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lab-comparison{display:grid;grid-template-columns:1fr minmax(230px,350px);gap:25px;align-items:center;margin-top:20px;padding:22px 28px;background:#e9eee5}
+.lab-comparison p{font-size:13px;line-height:1.7;color:#536a58}
+.lab-comparison img{display:block;width:100%;height:185px;object-fit:cover}
+.laboratory-game{width:min(100%,1600px);box-sizing:border-box;margin:0 auto;padding:24px clamp(18px,3vw,45px) 35px;color:#234433}
+.pottery-game-header{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:16px}
+.pottery-game-header>div:first-child{max-width:760px}
+.pottery-game-header span,.pottery-game-kicker{font-size:10px;font-weight:800;letter-spacing:.17em;color:#a2714b}
+.pottery-game-header h1{font:400 clamp(35px,4vw,57px)/1.08 'Playfair Display',Georgia,serif;margin:5px 0 7px}
+.pottery-game-header p{margin:0;color:#617365;font-size:13px;line-height:1.5}
+.pottery-game-switch{display:flex;gap:7px;flex:none}
+.pottery-game-switch button{padding:10px 13px;border:1px solid #96b19a;background:transparent;color:#2b5c42;font-size:11px;font-weight:700;cursor:pointer}
+.pottery-game-switch button[aria-current]{background:#2b5c42;color:#fff4db}
+.pottery-game-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:11px}
+.pottery-game-steps>div{display:flex;align-items:center;gap:8px;padding:9px 11px;background:#e7eadd;border-top:3px solid transparent;color:#647669;font-size:11px;font-weight:700}
+.pottery-game-steps>div.current{background:#f4e8d1;border-color:#bd7a4e;color:#68452e}
+.pottery-game-steps>div.done{background:#dcead8;border-color:#478260;color:#2b6846}
+.pottery-game-steps small{opacity:.7}.pottery-game-steps b{margin-left:auto}
+.pottery-game-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(315px,.72fr);gap:12px;height:clamp(550px,calc(100vh - 257px),830px)}
+.pottery-game-stage{position:relative;min-width:0;overflow:hidden;background:radial-gradient(circle at 50% 39%,#cedbc1 0,#698579 55%,#244b3d 100%);color:#fff4dc}
+.pottery-film-stage{background:#20392e}
+.pottery-film-player,.pottery-film-player iframe{width:100%;height:100%;border:0}
+.pottery-film-player{position:absolute;inset:0}
+.pottery-film-curtain,.pottery-film-pause{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:38px 55px;text-align:center;background:linear-gradient(135deg,#173c31f2,#375f48ec);color:#fff5df}
+.pottery-film-curtain span,.pottery-film-pause span{font-size:11px;font-weight:800;letter-spacing:.19em;color:#e6bd80}
+.pottery-film-curtain h2,.pottery-film-pause h2{max-width:620px;font:400 clamp(35px,4vw,57px)/1.12 'Playfair Display',Georgia,serif;margin:16px 0}
+.pottery-film-curtain p,.pottery-film-pause p{max-width:510px;font-size:15px;line-height:1.65}
+.pottery-film-curtain button,.pottery-film-pause button{padding:12px 20px;border:1px solid #e8c995;background:#f4e6cc;color:#254d39;font-size:13px;font-weight:800;cursor:pointer}
+.pottery-film-curtain button:disabled{opacity:.55;cursor:wait}
+.pottery-film-curtain .pottery-film-open{display:inline-block;margin:5px 0 12px;padding:12px 20px;border:1px solid #e8c995;color:#fff4df;font-size:12px;font-weight:800;text-decoration:underline}
+.pottery-film-curtain small{margin-top:17px;font-size:11px;color:#d1dfce}
+.pottery-film-pause{background:linear-gradient(130deg,#173b30f5,#42644df0)}
+.pottery-film-pause>div{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:15px 0}
+.pottery-film-pause button.selected{background:#b7714d;color:#fff8e9;border-color:#b7714d}
+.pottery-film-pause .pottery-film-response{padding:15px;border-left:3px solid #e0b77e;background:#ffffff1c}
+.pottery-film-pause .pottery-film-replay{margin-top:8px;background:transparent;color:#fff4df;border-color:#aac2ac}
+.pottery-film-context{padding:15px;background:#f7e8d7;border-left:3px solid #b16b43}
+.pottery-film-context span{font-size:10px;font-weight:800;letter-spacing:.12em;color:#995938}
+.pottery-film-context p,.pottery-film-boundary,.pottery-film-credit,.pottery-film-alternative{font-size:11px;line-height:1.6;color:#59705e}
+.pottery-film-context a,.pottery-film-credit a,.pottery-film-alternative a{color:#285d42;text-decoration:underline}
+.pottery-film-boundary{margin:16px 0}
+.pottery-film-credit{margin-top:22px;padding-top:15px;border-top:1px solid #d5daca}
+.pottery-film-alternative button{border:0;background:none;padding:0;color:#285d42;text-decoration:underline;cursor:pointer}
+.pottery-game-guide{min-width:0;overflow:auto;padding:23px 24px;background:#fff9ec;border-left:4px solid #b87c50}
+.pottery-game-guide h2{font:31px/1.16 'Playfair Display',Georgia,serif;margin:8px 0 12px}
+.pottery-game-task{font-size:14px;line-height:1.6;color:#3c5946;margin:0 0 16px}
+.pottery-game-knowledge{margin:16px 0;padding:15px;background:#e9eee3;border-left:3px solid #6b9674}
+.pottery-game-knowledge span{font-size:9px;font-weight:800;letter-spacing:.12em;color:#3c7651}
+.pottery-game-knowledge p{font-size:12px;line-height:1.6;margin:8px 0}
+.pottery-game-knowledge a{display:block;margin-top:7px;color:#2c6b4d;font-size:11px;font-weight:700;text-decoration:underline}
+.pottery-game-actions button{width:100%;margin-top:10px;padding:11px 13px;border:1px solid #9fb69f;background:#f9f9f1;color:#2c5a42;font-size:11px;font-weight:800;cursor:pointer;text-align:left}
+.pottery-game-actions{margin-top:15px}
+.pottery-game-actions .pottery-game-next{background:#2d6447;color:#fff8e7;border-color:#2d6447}
+.pottery-game-actions button:disabled{opacity:.45;cursor:default}
+.laboratory-game button:focus-visible{outline:3px solid #f2b25f;outline-offset:3px}
+@media(max-width:1000px){.pottery-game-layout{grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)}.pottery-game-header{align-items:start}}
+@media(max-width:700px){.pottery-game-header{display:block}.pottery-game-switch{margin-top:13px}.pottery-game-steps>div{font-size:9px;gap:3px;padding:7px}.pottery-game-steps small{display:none}.pottery-game-layout{display:block;height:auto}.pottery-game-stage{height:62vh;min-height:420px}.pottery-game-guide{max-height:none}.pottery-film-curtain,.pottery-film-pause{padding:25px}.pottery-film-pause h2{font-size:30px}.pottery-film-pause p{font-size:12px}}
 @media(max-width:1100px){.lab-workbench{grid-template-columns:1fr 1fr}.lab-instruction{grid-column:span 2;min-height:auto}.lab-loom{grid-column:span 2}.laboratory-return{flex-wrap:wrap}}
-@media(max-width:650px){.journey-home-lab,.laboratory-return{display:block}.journey-home-lab button{margin-top:20px}.laboratory-tabs{flex-direction:column}.lab-workbench{display:block}.lab-workbench>*{margin-bottom:12px}.lab-instruction,.lab-pottery-preview,.lab-strip,.lab-loom{min-height:0;padding:20px}.lab-pottery-preview{min-height:310px}.lab-loom{min-height:470px}.laboratory-return p{margin:12px 0}.laboratory-return>div{flex-wrap:wrap}.chapter-nav-scenes .laboratory-nav-link{margin-left:0}}
+@media(max-width:650px){.journey-home-lab,.laboratory-return{display:block}.journey-home-lab button{margin-top:20px}.laboratory-tabs{flex-direction:column}.lab-process-steps{grid-template-columns:1fr 1fr}.lab-comparison{grid-template-columns:1fr}.lab-evidence dl{grid-template-columns:1fr;gap:4px}.lab-evidence dd{margin-bottom:9px}.lab-workbench{display:block}.lab-workbench>*{margin-bottom:12px}.lab-instruction,.lab-pottery-preview,.lab-strip,.lab-loom{min-height:0;padding:20px}.lab-pottery-preview{min-height:310px}.lab-loom{min-height:470px}.laboratory-return p{margin:12px 0}.laboratory-return>div{flex-wrap:wrap}.chapter-nav-scenes .laboratory-nav-link{margin-left:0}}
 
 /* Keep navigation and reading controls legible at laptop size and browser zoom. */
 html{scroll-padding-top:88px}

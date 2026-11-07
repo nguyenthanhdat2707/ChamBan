@@ -1,4 +1,5 @@
 import type { ProcessFilmData } from './ProcessFilm';
+import type { NarrationTrack } from './Narration';
 
 export const museumSource = {
   title: 'Trang phục Chăm, Ninh Thuận · Bảo tàng Phụ nữ Việt Nam',
@@ -68,7 +69,7 @@ export type Spot = {
   relatedSources?: ReadonlyArray<{ title: string; url: string }>;
   comparison?: Comparison;
   eraNote?: EraNote;
-  narration?: { script: string; estimatedSeconds: number; audioUrl?: string };
+  narration?: { script: string; estimatedSeconds: number; audioUrl?: string; tracks?: NarrationTrack[] };
   processMedia?: ProcessMedia;
   processFilm?: ProcessFilmData;
   communityStories?: ReadonlyArray<CommunityStory>;

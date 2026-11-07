@@ -17,7 +17,7 @@ export function ChapterNarrative({ scene, beatIndex, onBeatChange, onNextScene, 
     {beatIndex === 0 && <div class="chapter-narrative-guide"><span>CÂU HỎI DẪN ĐƯỜNG</span><strong>{scene.title}</strong><p>Lời kể do Chạm Bản viết. Chạm điểm trên mô hình để xem ảnh, tư liệu và điều còn chưa rõ; sau đó trở lại câu chuyện.</p></div>}
     <h1>{beat.title}</h1>
     <p class="chapter-narrative-text">{beat.text}</p>
-    <Narration key={`${scene.key}-${beatIndex}-audio`} spot={{ id: `${scene.key}-${beatIndex}`, title: beat.title, narration: { script: beat.text, estimatedSeconds: Math.ceil(beat.text.split(/\s+/).length / 2.5) } }} compact />
+    <Narration key={`${scene.key}-${beatIndex}-audio`} spot={{ id: `${scene.key}-${beatIndex}`, title: beat.title, narration: { script: beat.text, estimatedSeconds: Math.ceil(beat.text.split(/\s+/).length / 2.5) } }} heritageLanguage="Tiếng Chăm" compact />
     {beat.focus !== null && <button class="chapter-narrative-point" type="button" onClick={() => onOpenPoint(beat.focus!)}>Xem điểm chạm: {scene.key === 'garment' ? beat.title.split(' — ')[0] : beat.title} ↗</button>}
     <div class="chapter-narrative-actions">
       <button type="button" disabled={beatIndex === 0} onClick={() => change(beatIndex - 1)}>← Cảnh trước</button>

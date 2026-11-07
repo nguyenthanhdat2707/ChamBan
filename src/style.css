@@ -318,6 +318,10 @@ a{color:inherit}
 .narration-compact{margin:12px 0;padding:13px}
 .narration-heading{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:10px;font-weight:700;letter-spacing:.1em}
 .narration-heading small,.narration-note{font-size:10px;color:#667d69;font-weight:400;letter-spacing:0}
+.narration-language{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.narration-language button{padding:6px 10px;border:1px solid #8fad95;background:transparent;color:#28503b;font-size:10px;font-weight:700;cursor:pointer}
+.narration-language button[aria-pressed="true"]{background:#28503b;color:#fff8e6}
+.narration-note{display:block;margin-top:7px;line-height:1.5}
 .narration-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
 .narration-actions button,.contribution button{padding:9px 13px;border:1px solid #27704b;background:#256546;color:#fff8e6;cursor:pointer;font-size:11px;font-weight:700}
 .narration-actions .narration-transcript-button{background:transparent;color:#285b41}

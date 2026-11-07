@@ -1,0 +1,15 @@
+.pottery-film-lab .pottery-film-pause{overflow-y:auto;justify-content:flex-start;gap:10px;padding-top:clamp(25px,4vh,46px);padding-bottom:clamp(25px,4vh,46px)}
+.pottery-film-lab .pottery-film-pause>span:first-child{margin-top:auto}
+.pottery-film-lab .pottery-film-pause>div:last-child{margin-bottom:auto}
+.pottery-film-lab .pottery-film-pause h2{font-size:clamp(28px,3vw,43px);margin:4px 0}
+.pottery-film-lab .pottery-film-pause p{margin:4px 0 8px}
+.pottery-film-lab .pottery-film-choices{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;width:100%;margin:4px 0}
+.pottery-film-lab .pottery-film-choices button{max-width:290px;min-height:48px}
+.pottery-film-lab .pottery-film-response{display:block;width:min(100%,540px);box-sizing:border-box;margin:4px 0;padding:13px 16px;text-align:left}
+.pottery-film-lab .pottery-film-response strong{display:block;color:#f5d7aa;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.pottery-film-lab .pottery-film-response p{margin:7px 0;font-size:14px}
+.pottery-film-lab .pottery-film-response small{display:block;color:#e2eadc;font-size:11px;line-height:1.5}
+.pottery-film-lab .pottery-film-flow-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:8px 0 0}
+.pottery-film-lab .pottery-film-flow-actions .pottery-film-continue{background:#e5b987;border-color:#e5b987;color:#234632}
+.pottery-film-lab .pottery-film-pause .pottery-film-open{color:#f8e3b6}
+@media(max-width:700px){.pottery-film-lab .pottery-game-stage{min-height:500px}.pottery-film-lab .pottery-film-pause{padding:22px 18px}.pottery-film-lab .pottery-film-choices button,.pottery-film-lab .pottery-film-flow-actions button{width:100%;max-width:none}}

@@ -79,7 +79,7 @@ export function DetailExperience({ spot, index, eraValue, onEraChange, onBack, o
         </div>
         <p class="detail-photo-context">Hai ảnh không chụp cùng người hay cùng bộ đồ. Ảnh Katê: {katePhoto.credit}. <a href={katePhoto.license} target="_blank" rel="noopener noreferrer">Giấy phép ↗</a></p>
         <div class="detail-answer"><span>ĐIỀU TƯ LIỆU TRẢ LỜI</span><p>{spot.discovery}</p></div>
-        <details class="detail-audio-more"><summary>Nghe lời dẫn hoặc đọc bản chữ</summary><Narration spot={spot} /></details>
+        <details class="detail-audio-more"><summary>Nghe lời dẫn hoặc đọc bản chữ</summary><Narration spot={spot} heritageLanguage="Tiếng Chăm" /></details>
         {era && <div class={`detail-time-story status-${era.status}`}><span>ĐỐI CHIẾU CÓ GIỚI HẠN</span><div><section><small>TƯ LIỆU TRƯỚC / HIỆN VẬT</small><p>{era.before}</p></section><section><small>THỰC HÀNH HIỆN NAY</small><p>{era.now}</p></section></div><strong>{era.takeaway}</strong></div>}
         <div class="detail-chapter"><span>VAI TRÒ CỦA CHI TIẾT</span><h3>Chi tiết này thuộc cách mặc ra sao?</h3><p>{spot.meaning}</p></div>
         <div class="detail-chapter"><span>SỰ TIẾP NỐI</span><h3>Trong đời sống hôm nay</h3><p>{spot.whyItLasts}</p></div>

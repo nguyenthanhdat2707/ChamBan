@@ -1,5 +1,7 @@
 # Chạm Bản — knowledge base dự án
 
+> **Lưu ý 07/11/2026:** Tài liệu dưới đây ghi trạng thái cũ. Để tiếp nhận toàn dự án theo mã hiện tại, đọc [handoff 07/11/2026](docs/handoffs/2026-11-07-project-handoff.md) trước. Mã và nguồn gốc vẫn là căn cứ cuối.
+
 _Cập nhật 04/11/2026. Tài liệu này giúp định hướng công việc; mã nguồn, Git và nguồn tư liệu gốc là căn cứ để kiểm tra trạng thái thực tế._
 
 ## 1. Trạng thái hiện tại
